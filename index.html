@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Kasir & Struk POS - Roti Gembong Gembul Cilacap</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+    
+    <div class="main-container">
+        <!--Kolom Kiri: Simulasi Form Pesanan-->
+        <div class="order-panel">
+            <div class="panel-header">       
+            <!--tampilann logo-color di panel kiri-->
+                <img src="images/logo-color.png" alt="Logo Roti Gembong Gembul" class="panel-logo">
+                <div>
+                    <h2>Pesan Roti Gembong Disini!</h2>
+                    <p class="subtitle">Mau menu roti apa hari ini?</p>
+                </div>   
+            </div>
+            <!--Data pelanggan & Kasir-->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="inputPelanggan"><strong>Nama Pelanggan:</strong></label>
+                    <input type="text" id="inputPelanggan" value="" placeholder="Contoh: Fina">
+                </div>
+                <div class="form-group">
+                    <label for="inputKasir"><strong>Nama Kasir (shift):</strong></label>
+                    <select id="inputKasir">
+                        <option value="" > Klik untuk Pilih Kasir </option>
+                        <option value="Kasir 1">Caca (pagi)</option>
+                        <option value="Kasir 2">Dinda (sore)</option>
+                        <option value="Kasir 3">Eva (malam)</option>
+                        <option value="Kasir 4">nining (pagi)</option>
+                        <option value="Kasir 5">Gita (sore)</option>
+                        <option value="Kasir 5">Refan (sore)</option>
+                    </select>
+                </div>
+            </div>
+            <!--Daftar List Menu-->
+            <div class="form-group">
+                <label><strong>Pilih Menu & Quantity:</strong></label>
+                <div class="menu-list" id="menuList">
+                    <!--menu List di render otomatis oleh script.js-->
+                </div>
+            </div>
+
+            <!--Ringkasan Tombol & Aksi-->
+            <div class="order-summary">
+                <div class="summary-row">
+                    <span>Total Item:</span>
+                    <strong id="previewTotalQty">0</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Total Harga:</span>
+                    <strong id="previewTotalHarga">Rp0</strong>
+                </div>
+                <button type="button" class="btn-checkout" id="btnCheckout">Buat Pesanan & Cetak Struk</button>
+            </div>
+       </div>
+       <!--Kolom Kanan: Priview Struk-->
+       <!-- KOLOM KANAN: MESIN PRINTER & KERTAS STRUK -->
+        <div class="receipt-wrapper">
+        <!-- Bodi Mesin Printer Abu-abu Metalik -->
+        <div class="printer-machine">
+            <div class="printer-slot"></div>
+        </div>
+
+        <!-- Masking agar kertas terlihat keluar dari dalam lubang -->
+        <div class="receipt-slot-mask">
+            <div class="receipt-paper" id="receiptPaper">
+            <!-- Bayangan gelap halus di ujung atas kertas -->
+            <div class="receipt-shadow-top"></div>
+            
+            <!-- Konten struk Anda tetap di sini -->
+            <div class="receipt-content" id="receiptContent"></div>
+            </div>
+        </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

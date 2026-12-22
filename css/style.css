@@ -1,0 +1,462 @@
+/*template dasar*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+*{
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+}
+
+body {
+    background-color: #FEF3E2;
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    color: #2A1A0E;
+    padding: 30px 20px;
+}
+
+/* layout 2 kolom*/
+
+.main-container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 35px;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Simulasi Form Pesanan (kiri)*/
+
+.order-panel {
+    background-color: #fff;
+    width: 100%;
+    max-width: 440px;
+    padding: 24px;
+    border-radius: 15px;
+    box-shadow: #2A1A0E;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #eee;
+}
+
+.panel-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.order-panel > .panel-header > div > h2 {
+    font-size: 19px;
+    margin-bottom: 2px;
+    color: #2A1A0E;
+}
+
+.order-panel > .panel-header > div > p {
+    font-size: 15px;
+    color: #F4AE52;
+    padding-top: 0.5px;
+}
+
+/*Data pelanggan & Kasir*/
+
+.form-row {
+    display: flex;
+    gap: 12px;
+}
+
+.form-row > .form-group {
+    flex: 1;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group > label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+/* Menyamakan bentuk & ukuran kotak input Nama Pelanggan dan Dropdown Kasir */
+input[type="text"],
+select {
+    width: 100%;
+    height: 38px; /* Kunci utama agar tinggi kedua kotak persis sama */
+    padding: 0 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: "Poppins", sans-serif;
+    background-color: #fff;
+    color: #333;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+/* Efek garis tepi oranye saat kotak diklik */
+input[type="text"]:focus,
+select:focus {
+    border-color: #D4621A;
+}
+
+/* Ikon panah dropdown yang rapi agar tidak merusak ukuran kotak */
+select {
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    padding-right: 32px;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://w3.org' viewBox='0 0 24 24' fill='none' stroke='%232A1A0E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+}
+
+
+/*Daftar Item Menu*/
+/* Wadah geser horizontal */
+.menu-list {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+}
+
+/* Bentuk Kartu: Atas Gambar, Bawah Teks & Tombol */
+.menu-card {
+    flex: 0 0 220px; /* Lebar kartu 220px agar muat teks kiri & tombol kanan */
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #F4AE52;
+    border-radius: 12px;
+    background-color: #D4621A;
+    overflow: hidden;
+    scroll-snap-align: start;
+}
+
+/* Kotak Gambar Penuh di Bagian Atas */
+.menu-img-box {
+    width: 100%;
+    height: 135px;
+    background-color: #FEF3E2;
+}
+
+.menu-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Bagian Bawah Kartu: Kiri (Nama & Harga) - Kanan (Tombol +/-) */
+.menu-card-footer {
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.menu-card-info {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.menu-card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #FEF3E2;
+    margin: 0 0 2px 0;
+    line-height: 1.2;
+}
+
+.menu-card-price {
+    font-size: 12px;
+    color: #2A1A0E;
+    font-weight: 600;
+}
+
+/* Tombol - 0 + di Kanan Bawah */
+.qty-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.btn-qty {
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 6px;
+    background-color: #FEF3E2;
+    color: #2A1A0E;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.qty-value {
+    font-weight: bold;
+    min-width: 14px;
+    text-align: center;
+    font-size: 13px;
+    color: #FEF3E2;
+}
+
+
+/*Tombol Checkout*/
+.order-summary {
+  border-top: 2px solid #eee;
+  padding-top: 15px;
+  margin-top: 10px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.btn-checkout {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  background-color: #ee4d2d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-checkout:hover {
+  background-color: #d73211;
+}
+
+/* --- STYLING KERTAS STRUK TERMAL (KANAN) --- */
+/* --- TAMBAHAN MESIN PRINTER & MASKING --- */
+.receipt-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 350px;
+}
+
+.printer-machine {
+  width: 350px;
+  height: 46px;
+  background: linear-gradient(180deg, #e2e2e2 0%, #bdbdbd 50%, #9a9a9a 100%);
+  border-radius: 12px;
+  border: 2px solid #888;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15), inset 0 2px 3px rgba(255, 255, 255, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 1; /* Mesin berada di belakang kertas */
+}
+
+.printer-slot {
+  width: 314px;
+  height: 12px;
+  background: #242424;
+  border-radius: 6px;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.9);
+  z-index: 1; /*Lubang hitam ada di belakang kertas bagian atas, tapi di depan mesin*/
+}
+
+.receipt-slot-mask {
+  width: 325px;
+  overflow: hidden; /* Menyembunyikan kertas saat berada di atas lubang */
+  margin-top: -24px; /* Menarik kertas masuk ke dalam lubang slot */
+  padding: 0 12px 35px 12px; /* Ruang untuk bayangan kertas agar tidak terpotong */
+  position: relative;
+  z-index: 5; /* Kertas berada di DEPAN bibir bawah mesin sehingga terlihat keluar dari lubang hitam */
+}
+
+.receipt-paper {
+  width: 300px;
+  background-color: #fcfcf9;
+  padding: 20px 16px 35px 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #111;
+
+/* POSISI AWAL: Sembunyi di dalam mesin */
+  transform: translateY(-105%); 
+  opacity: 0;
+  transition: transform 2.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+/* Efek bayangan lipatan keluar dari mesin */
+.receipt-shadow-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* CLASS PEMICU ANIMASI TURUN */
+.receipt-paper.print-out {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* PATTERN GAMBAR LATAR BELAKANG PERMANEN */
+.pattern-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  opacity: 0.18; /* Atur ketebalan pattern di sini */
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pattern-icon {
+  position: absolute;
+  object-fit: contain;
+  user-select: none;
+}
+
+.receipt-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Utilitas Teks Struk */
+.text-center { text-align: center; }
+.bold { font-weight: bold; }
+.uppercase { text-transform: uppercase; }
+
+.divider-solid {
+  border-top: 1px solid #222;
+  margin: 8px 0;
+}
+
+.divider-dashed {
+  border-top: 1px dashed #444;
+  margin: 14px 0;
+}
+
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* Bagian 1: Tiket Aggregator */
+.platform-header {
+  font-family: "Roboto", sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.store-title-top {
+  font-family: "Roboto", sans-serif;
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.queue-number {
+  font-family: "Roboto", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  margin: 6px 0;
+  letter-spacing: 1px;
+}
+
+.prep-deadline {
+  font-family: "Roboto", sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.meta-block p {
+  margin-bottom: 2px;
+  font-family: "Roboto", sans-serif;
+  font-size: 11.5px;
+}
+
+.item-aggregator {
+  font-family: "Roboto", sans-serif;
+  font-size: 12px;
+  margin: 6px 0;
+}
+
+.section-spacer {
+  height: 35px;
+}
+
+/* Bagian 2: Struk POS & Logo Hitam Putih */
+.receipt-logo-bw {
+  width: 115px;
+  height: auto;
+  margin: 0 auto 6px auto;
+  display: block;
+  mix-blend-mode: multiply; /* Membuat background putih logo menyatu dengan kertas */
+}
+
+.pos-meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0;
+}
+
+.pos-meta-table td {
+  padding: 1px 0;
+  vertical-align: top;
+  font-size: 11.5px;
+}
+
+.pos-meta-table td:first-child {
+  width: 65px;
+}
+
+.qr-container {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.qr-container img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
